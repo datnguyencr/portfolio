@@ -17,7 +17,13 @@ function revealOnScroll() {
   }
 }
 
-async function loadList({ jsonUrl, containerId, countId, renderItem }) {
+async function loadList({
+  jsonUrl,
+  containerId,
+  countId,
+  cardClass = "project-card",
+  renderItem,
+}) {
   const response = await fetch(jsonUrl);
   const items = await response.json();
 
@@ -28,7 +34,7 @@ async function loadList({ jsonUrl, containerId, countId, renderItem }) {
 
   for (const item of items) {
     const card = document.createElement("div");
-    card.className = "project-card";
+    card.className = cardClass;
     card.innerHTML = renderItem(item);
     fragment.appendChild(card);
   }
@@ -44,12 +50,35 @@ async function loadApps() {
     jsonUrl: `${basePath}apps.json`,
     containerId: "app-list",
     countId: "mobile-count",
-    renderItem: (item) => `
-    <a href="https://play.google.com/store/apps/details?id=${item.id}" target="_blank" rel="noopener">
-      <div><img src="${item.icon}" loading="lazy" alt="${item.name}"></div>
-      <div><span class="bebas-neue-regular">${item.name}</span></div>
-    </a>
-  `,
+    cardClass: "mobile-project-card",
+    renderItem: (item) => {
+      const screenshots = (item.screenshots || []).slice(0, 5);
+      const featureImg = item.feature_graphic || item.icon;
+      const screenshotsHtml = screenshots
+        .map(
+          (src, idx) =>
+            `<img src="${src}" loading="lazy" alt="${item.name} screenshot ${idx + 1}" />`
+        )
+        .join("");
+
+      return `
+      <a href="https://play.google.com/store/apps/details?id=${item.id}" target="_blank" rel="noopener">
+        <div class="mobile-feature-wrap">
+          <img class="mobile-feature-img" src="${featureImg}" loading="lazy" alt="${item.name} feature graphic" />
+        </div>
+        <div class="mobile-screenshots">
+          ${screenshotsHtml}
+        </div>
+        <div class="mobile-card-body">
+          <div class="mobile-card-header">
+            <img class="mobile-app-icon" src="${item.icon}" loading="lazy" alt="${item.name} icon" />
+            <span class="mobile-app-name bebas-neue-regular">${item.name}</span>
+          </div>
+          <p class="mobile-app-desc">${item.short_description || ""}</p>
+        </div>
+      </a>
+    `;
+    },
   });
 }
 
@@ -99,7 +128,7 @@ function setupReveal() {
         if (entry.isIntersecting) entry.target.classList.add("active");
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0, rootMargin: "0px 0px -50px 0px" }
   );
 
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
