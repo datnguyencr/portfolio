@@ -51,7 +51,7 @@ function parseInstalls(range) {
   return Number.isNaN(num) ? 0 : num;
 }
 
-function renderAppCard(item) {
+function renderAppCard(item, index) {
   const screenshots = (item.screenshots || []).slice(0, 5);
   const featureImg = item.feature_graphic || item.icon;
   const screenshotsHtml = screenshots
@@ -70,6 +70,7 @@ function renderAppCard(item) {
   return `
     <a href="https://play.google.com/store/apps/details?id=${item.id}" target="_blank" rel="noopener">
       <div class="mobile-feature-wrap">
+        <span class="mobile-card-index">#${index}</span>
         <img class="mobile-feature-img" src="${featureImg}" loading="lazy" alt="${item.name} feature graphic" />
       </div>
       <div class="mobile-card-body">
@@ -95,12 +96,12 @@ function renderAppCard(item) {
 function renderAppsList(container, items) {
   container.innerHTML = "";
   const fragment = document.createDocumentFragment();
-  for (const item of items) {
+  items.forEach((item, index) => {
     const card = document.createElement("div");
     card.className = "mobile-project-card";
-    card.innerHTML = renderAppCard(item);
+    card.innerHTML = renderAppCard(item, index + 1);
     fragment.appendChild(card);
-  }
+  });
   container.appendChild(fragment);
 }
 
