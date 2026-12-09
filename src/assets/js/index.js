@@ -45,40 +45,123 @@ async function loadList({
   if (countElement) countElement.textContent = items.length;
 }
 
-async function loadApps() {
-  loadList({
-    jsonUrl: `${basePath}apps.json`,
-    containerId: "app-list",
-    countId: "mobile-count",
-    cardClass: "mobile-project-card",
-    renderItem: (item) => {
-      const screenshots = (item.screenshots || []).slice(0, 5);
-      const featureImg = item.feature_graphic || item.icon;
-      const screenshotsHtml = screenshots
-        .map(
-          (src, idx) =>
-            `<img src="${src}" loading="lazy" alt="${item.name} screenshot ${idx + 1}" />`
-        )
-        .join("");
+function parseInstalls(range) {
+  if (!range) return 0;
+  const num = parseInt(String(range).replace(/[^0-9]/g, ""), 10);
+  return Number.isNaN(num) ? 0 : num;
+}
 
-      return `
-      <a href="https://play.google.com/store/apps/details?id=${item.id}" target="_blank" rel="noopener">
-        <div class="mobile-feature-wrap">
-          <img class="mobile-feature-img" src="${featureImg}" loading="lazy" alt="${item.name} feature graphic" />
-        </div>
-        <div class="mobile-screenshots">
-          ${screenshotsHtml}
-        </div>
-        <div class="mobile-card-body">
-          <div class="mobile-card-header">
-            <img class="mobile-app-icon" src="${item.icon}" loading="lazy" alt="${item.name} icon" />
+function renderAppCard(item) {
+  const screenshots = (item.screenshots || []).slice(0, 5);
+  const featureImg = item.feature_graphic || item.icon;
+  const screenshotsHtml = screenshots
+    .map(
+      (src, idx) =>
+        `<img src="${src}" loading="lazy" alt="${item.name} screenshot ${idx + 1}" />`
+    )
+    .join("");
+  const categoryHtml = item.category
+    ? `<span class="mobile-badge">${item.category}</span>`
+    : "";
+  const installsHtml = item.installs_range
+    ? `<span class="mobile-badge">${item.installs_range} installs</span>`
+    : "";
+
+  return `
+    <a href="https://play.google.com/store/apps/details?id=${item.id}" target="_blank" rel="noopener">
+      <div class="mobile-feature-wrap">
+        <img class="mobile-feature-img" src="${featureImg}" loading="lazy" alt="${item.name} feature graphic" />
+      </div>
+      <div class="mobile-card-body">
+        <div class="mobile-card-header">
+          <img class="mobile-app-icon" src="${item.icon}" loading="lazy" alt="${item.name} icon" />
+          <div class="mobile-card-title-wrap">
             <span class="mobile-app-name bebas-neue-regular">${item.name}</span>
+            <div class="mobile-card-meta">
+              ${categoryHtml}
+              ${installsHtml}
+            </div>
           </div>
-          <p class="mobile-app-desc">${item.short_description || ""}</p>
         </div>
-      </a>
-    `;
-    },
+        <p class="mobile-app-desc">${item.short_description || ""}</p>
+      </div>
+      <div class="mobile-screenshots">
+        ${screenshotsHtml}
+      </div>
+    </a>
+  `;
+}
+
+function renderAppsList(container, items) {
+  container.innerHTML = "";
+  const fragment = document.createDocumentFragment();
+  for (const item of items) {
+    const card = document.createElement("div");
+    card.className = "mobile-project-card";
+    card.innerHTML = renderAppCard(item);
+    fragment.appendChild(card);
+  }
+  container.appendChild(fragment);
+}
+
+async function loadApps() {
+  const response = await fetch(`${basePath}apps.json`);
+  const items = await response.json();
+
+  const container = document.getElementById("app-list");
+  if (!container) return;
+
+  const countElement = document.getElementById("mobile-count");
+  if (countElement) countElement.textContent = items.length;
+
+  renderAppsList(container, items);
+
+  const sortBar = document.getElementById("mobile-sort-bar");
+  if (!sortBar) return;
+
+  let currentSort = "default";
+  let ascending = true;
+
+  sortBar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".sort-btn");
+    if (!btn) return;
+
+    const sortBy = btn.dataset.sort;
+    if (sortBy === currentSort && sortBy !== "default") {
+      ascending = !ascending;
+    } else {
+      currentSort = sortBy;
+      ascending = sortBy !== "installs";
+    }
+
+    sortBar.querySelectorAll(".sort-btn").forEach((b) => {
+      b.classList.toggle("active", b === btn);
+      const baseLabel = b.dataset.label || b.textContent.replace(/ [↑↓]$/, "");
+      b.dataset.label = baseLabel;
+      b.textContent =
+        b === btn && sortBy !== "default"
+          ? `${baseLabel} ${ascending ? "↑" : "↓"}`
+          : baseLabel;
+    });
+
+    if (sortBy === "default") {
+      renderAppsList(container, items);
+      return;
+    }
+
+    const sorted = [...items].sort((a, b) => {
+      let cmp = 0;
+      if (sortBy === "name") {
+        cmp = (a.name || "").localeCompare(b.name || "");
+      } else if (sortBy === "installs") {
+        cmp = parseInstalls(a.installs_range) - parseInstalls(b.installs_range);
+      } else if (sortBy === "category") {
+        cmp = (a.category || "").localeCompare(b.category || "");
+      }
+      return ascending ? cmp : -cmp;
+    });
+
+    renderAppsList(container, sorted);
   });
 }
 
