@@ -57,7 +57,7 @@ function renderAppCard(item, index) {
   const screenshotsHtml = screenshots
     .map(
       (src, idx) =>
-        `<img src="${src}" loading="lazy" alt="${item.name} screenshot ${idx + 1}" />`
+        `<img src="${src}" alt="${item.name} screenshot ${idx + 1}" />`
     )
     .join("");
   const categoryHtml = item.category
@@ -71,11 +71,11 @@ function renderAppCard(item, index) {
     <a href="https://play.google.com/store/apps/details?id=${item.id}" target="_blank" rel="noopener">
       <div class="mobile-feature-wrap">
         <span class="mobile-card-index">#${index}</span>
-        <img class="mobile-feature-img" src="${featureImg}" loading="lazy" alt="${item.name} feature graphic" />
+        <img class="mobile-feature-img" src="${featureImg}" alt="${item.name} feature graphic" />
       </div>
       <div class="mobile-card-body">
         <div class="mobile-card-header">
-          <img class="mobile-app-icon" src="${item.icon}" loading="lazy" alt="${item.name} icon" />
+          <img class="mobile-app-icon" src="${item.icon}" alt="${item.name} icon" />
           <div class="mobile-card-title-wrap">
             <span class="mobile-app-name bebas-neue-regular">${item.name}</span>
             <div class="mobile-card-meta">
@@ -103,6 +103,7 @@ function renderAppsList(container, items) {
     const card = document.createElement("div");
     card.className = "mobile-project-card" + (index === 0 ? " active" : "");
     card.dataset.appIndex = index;
+    card.dataset.feature = item.feature_graphic || item.icon || "";
     card.innerHTML = renderAppCard(item, index + 1);
     fragment.appendChild(card);
 
@@ -123,6 +124,38 @@ function renderAppsList(container, items) {
   }
 }
 
+function renderOverviewCarousel(items) {
+  const track = document.getElementById("overview-carousel-track");
+  if (!track || !items.length) return;
+
+  const itemHtml = items
+    .map((item) => {
+      const featureImg = item.feature_graphic || item.icon;
+      return `
+      <a class="overview-carousel-item" href="https://play.google.com/store/apps/details?id=${item.id}" target="_blank" rel="noopener">
+        <div class="overview-carousel-feature">
+          <img src="${featureImg}" loading="lazy" alt="${item.name} feature" />
+        </div>
+        <div class="overview-carousel-body">
+          <div class="overview-carousel-head">
+            <img class="overview-carousel-icon" src="${item.icon}" loading="lazy" alt="${item.name}" />
+            <div class="overview-carousel-info">
+              <span class="overview-carousel-name">${item.name}</span>
+              ${item.installs_range ? `<span class="overview-carousel-meta">${item.installs_range} installs</span>` : ""}
+            </div>
+          </div>
+          <p class="overview-carousel-desc">${item.short_description || ""}</p>
+        </div>
+      </a>
+    `;
+    })
+    .join("");
+
+  // Duplicate items for seamless left-to-right loop, 10s per project
+  track.innerHTML = itemHtml + itemHtml;
+  track.style.animationDuration = `${items.length * 10}s`;
+}
+
 async function loadApps() {
   const response = await fetch(`${basePath}apps.json`);
   const items = await response.json();
@@ -134,6 +167,21 @@ async function loadApps() {
   if (countElement) countElement.textContent = items.length;
 
   renderAppsList(container, items);
+  renderOverviewCarousel(items);
+
+  const bgBlur = document.getElementById("bg-feature-blur");
+  if (bgBlur) {
+    container.addEventListener("mouseover", (e) => {
+      const card = e.target.closest(".mobile-project-card");
+      if (!card || !card.dataset.feature) return;
+      bgBlur.style.backgroundImage = `url("${card.dataset.feature}")`;
+      bgBlur.classList.add("active");
+    });
+
+    container.addEventListener("mouseleave", () => {
+      bgBlur.classList.remove("active");
+    });
+  }
 
   const quickList = document.getElementById("app-quick-list");
   if (quickList) {
@@ -192,6 +240,21 @@ async function loadApps() {
 
     if (sortBy === "default") {
       renderAppsList(container, items);
+  renderOverviewCarousel(items);
+
+  const bgBlur = document.getElementById("bg-feature-blur");
+  if (bgBlur) {
+    container.addEventListener("mouseover", (e) => {
+      const card = e.target.closest(".mobile-project-card");
+      if (!card || !card.dataset.feature) return;
+      bgBlur.style.backgroundImage = `url("${card.dataset.feature}")`;
+      bgBlur.classList.add("active");
+    });
+
+    container.addEventListener("mouseleave", () => {
+      bgBlur.classList.remove("active");
+    });
+  }
       return;
     }
 
