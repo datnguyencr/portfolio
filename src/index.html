@@ -33,155 +33,149 @@
     </script>
   </head>
 
-  <body class="anonymous-pro">
-    <!-- Navigation -->
-    <header>
-      <nav>
-        <ul class="bebas-neue-regular">
-          <li>
-            <a href="#hero">Home</a>
-          </li>
-          <li>
-            <a href="#skills">Skills</a>
-          </li>
-          <li>
-            <a href="#projects">Projects</a>
-          </li>
-          <li>
-            <a href="#contact">Contact</a>
-          </li>
-        </ul>
-      </nav>
+  <body class="anonymous-pro app-shell">
+    <!-- Compact Top Navigation -->
+    <header class="compact-header">
+      <div class="nav-shell">
+        <div class="nav-brand bebas-neue-regular">
+          <span class="brand-dot"></span>
+          <span>Dat Nguyen</span>
+        </div>
+        <nav class="tab-nav" role="tablist" aria-label="Portfolio sections">
+          <button type="button" class="tab-btn active bebas-neue-regular" data-tab="overview" role="tab" aria-selected="true">
+            <i class="fas fa-user"></i>
+            <span>Overview</span>
+          </button>
+          <button type="button" class="tab-btn bebas-neue-regular" data-tab="mobile" role="tab" aria-selected="false">
+            <i class="fas fa-mobile-alt"></i>
+            <span>Mobile</span>
+            <span id="mobile-count" class="nav-count">0</span>
+          </button>
+          <button type="button" class="tab-btn bebas-neue-regular" data-tab="webs" role="tab" aria-selected="false">
+            <i class="fas fa-globe"></i>
+            <span>Webs</span>
+            <span id="web-count" class="nav-count">0</span>
+          </button>
+          <button type="button" class="tab-btn bebas-neue-regular" data-tab="extensions" role="tab" aria-selected="false">
+            <i class="fas fa-puzzle-piece"></i>
+            <span>Extensions</span>
+            <span id="chrome-count" class="nav-count">0</span>
+          </button>
+        </nav>
+      </div>
     </header>
-    <!-- Hero Section -->
-    <section id="hero">
-      <div class="hero-content">
-        <img
-          src="assets/images/profile.avif"
-          alt="Profile Photo"
-          class="profile-img"
-        />
-        <h1 class="bebas-neue-regular">
-          Hello, &nbsp;I'm &nbsp; <span class="dev-name">Dat Nguyen</span>
-        </h1>
-        <div>
-          Mobile Developer &nbsp;|&nbsp; App Creator &nbsp;|&nbsp;
-          <div class="string">
-            <h1 class="role app">Fish Keeper</h1>
-            <h1 class="role web">Web Creator</h1>
-            <h1 class="role web">Open-Source Builder</h1>
+
+    <main class="tab-viewport">
+      <!-- Overview Tab (Unified single section) -->
+      <section id="tab-overview" class="tab-panel active" role="tabpanel">
+        <div class="bento-card overview-single">
+          <div class="hero-top">
+            <img
+              src="assets/images/profile.avif"
+              alt="Profile Photo"
+              class="profile-img"
+            />
+            <div class="hero-intro">
+              <h1 class="bebas-neue-regular">
+                Hello, I'm <span class="dev-name">Dat Nguyen</span>
+              </h1>
+              <div class="hero-roles">
+                Mobile Developer &nbsp;|&nbsp; App Creator &nbsp;|&nbsp;
+                <div class="string">
+                  <span class="role app">Fish Keeper</span>
+                  <span class="role web">Web Creator</span>
+                  <span class="role web">Open-Source Builder</span>
+                </div>
+              </div>
+              <p class="hero-bio">
+                Mobile Software Developer with <span id="experience-years"></span>+ years of experience across Android, Flutter, and full-stack web. I build clean, reusable components and scalable apps.
+              </p>
+            </div>
+          </div>
+
+          <div class="overview-divider"></div>
+
+          <div class="overview-skills">
+            <span class="overview-label bebas-neue-regular">Skills</span>
+            <div class="skill-list">
+              <span>Kotlin</span>
+              <span>Java</span>
+              <span>Dart</span>
+              <span>Flutter</span>
+              <span>C#</span>
+              <span>Python</span>
+              <span>JavaScript</span>
+              <span>REST APIs</span>
+              <span>Firebase</span>
+              <span>Play Store</span>
+              <span>OOP</span>
+              <span>Design Patterns</span>
+              <span>MongoDB</span>
+              <span>SQLite</span>
+              <span>Realm</span>
+              <span>ObjectBox</span>
+              <span>Git</span>
+              <span>Fastlane CI/CD</span>
+            </div>
+          </div>
+
+          <div class="overview-divider"></div>
+
+          <div class="overview-footer">
+            <div class="btn-row">
+              <button type="button" class="btn primary-btn" data-goto-tab="mobile">
+                <i class="fas fa-rocket"></i>&nbsp; See My Work
+              </button>
+              <a
+                href="assets/files/CV_Android_Nguyen_Van_Dat.pdf"
+                download
+                target="_blank"
+                class="btn download-btn"
+              >
+                <i class="fas fa-download"></i>&nbsp; Download CV
+              </a>
+              <a href="mailto:datnguyen.cr@gmail.com" class="btn compact-btn">
+                <i class="fas fa-envelope"></i>&nbsp; datnguyen.cr@gmail.com
+              </a>
+            </div>
+            <div class="social-links">
+              <a href="https://github.com/datnguyencr" target="_blank" rel="noopener">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <a href="https://gitlab.com/datnguyencr" target="_blank" rel="noopener">
+                <i class="fab fa-gitlab"></i> GitLab
+              </a>
+              <a href="https://www.linkedin.com/in/dat-nguyen-3aa7bb117" target="_blank" rel="noopener">
+                <i class="fab fa-linkedin"></i> LinkedIn
+              </a>
+            </div>
           </div>
         </div>
-        <p>
-          <br />
-          I am a Mobile Software Developer with over
-          <span id="experience-years"></span> years of experience, skilled in
-          both independent and team-based projects. With a strong background as
-          a full-stack developer, I bring broad technical expertise across web
-          and mobile platforms. <br />
-          I adapt quickly to new technologies, write clean, reusable components
-          and libraries, and excel at delivering efficient, scalable solutions.
-        </p>
-        <div class="btn-row">
-          <a href="#projects" class="btn">See My Work</a>
-          <a
-            href="assets/files/CV_Android_Nguyen_Van_Dat.pdf"
-            download
-            target="_blank"
-            class="btn download-btn"
-          >
-            <i class="fas fa-download"></i>&nbsp; Download My CV
-          </a>
+      </section>
+
+      <!-- Mobile Projects Tab -->
+      <section id="tab-mobile" class="tab-panel" role="tabpanel">
+        <div id="mobile-sort-bar" class="sort-bar" role="group" aria-label="Sort mobile projects">
+          <span class="sort-label">Sort by:</span>
+          <button type="button" class="sort-btn active" data-sort="default">Default</button>
+          <button type="button" class="sort-btn" data-sort="name">Name</button>
+          <button type="button" class="sort-btn" data-sort="installs">Installs</button>
+          <button type="button" class="sort-btn" data-sort="category">Category</button>
         </div>
-      </div>
-    </section>
-    <hr class="section-divider" />
-    <!-- Skills Section -->
-    <section id="skills" class="reveal">
-      <h2 class="center-text bebas-neue-regular section-header">Skills</h2>
-      <div class="skill-list">
-        <span>Kotlin</span>
-        <span>Java</span>
-        <span>Dart</span>
-        <span>Flutter</span>
-        <span>C#</span>
-        <span>Python</span>
-        <span>JavaScript</span>
-      </div>
-      <div class="skill-list">
-        <span>REST APIs</span>
-        <span>Firebase</span>
-        <span>Play Store Management</span>
-        <span>OOP</span>
-        <span>Design Patterns</span>
-      </div>
-      <div class="skill-list">
-        <span>MongoDB</span>
-        <span>SQLite</span>
-        <span>Realm</span>
-        <span>ObjectBox</span>
-      </div>
-      <div class="skill-list">
-        <span>Version Control (Git)</span>
-        <span>CI/CD with Fastlane</span>
-      </div>
-    </section>
-    <hr class="section-divider" />
-    <!-- Projects Section -->
-    <section id="projects" class="reveal">
-      <h2 class="center-text bebas-neue-regular section-header">
-        Mobile Projects ( <span id="mobile-count"></span>)
-      </h2>
-      <div id="mobile-sort-bar" class="sort-bar" role="group" aria-label="Sort mobile projects">
-        <span class="sort-label">Sort by:</span>
-        <button type="button" class="sort-btn active" data-sort="default">Default</button>
-        <button type="button" class="sort-btn" data-sort="name">Name</button>
-        <button type="button" class="sort-btn" data-sort="installs">Installs</button>
-        <button type="button" class="sort-btn" data-sort="category">Category</button>
-      </div>
-      <div id="app-list" class="projects-grid"></div>
-      <br />
-      <hr class="section-divider" />
-      <h2 class="center-text bebas-neue-regular section-header">
-        Web Projects ( <span id="web-count"></span>)
-      </h2>
-      <div id="webs-list" class="thumbnail-list"></div>
-      <hr class="section-divider" />
-      <h2 class="center-text bebas-neue-regular section-header">
-        Chrome Extensions ( <span id="chrome-count"></span>)
-      </h2>
-      <div id="chrome-store-list" class="thumbnail-list"></div>
-    </section>
-    <hr class="section-divider" />
-    <!-- Contact Section -->
-    <section id="contact" class="reveal">
-      <h2 class="center-text bebas-neue-regular section-header">Contact Me</h2>
-      <p>
-        I enjoy creating mobile apps for the Play Store, building Android
-        libraries, and developing web tools. <br />
-        I’m also a passionate fish keeper. <br />
-        <br />
-        If you’d like to work with me, feel free to reach out !
-      </p>
-      <br />
-      <a href="mailto:datnguyen.cr@gmail.com" class="btn"
-        >Email Me: datnguyen.cr@gmail.com</a
-      ><br /><br />
-      <p>
-        <a href="https://github.com/datnguyencr" target="_blank">
-          <i class="fab fa-github"></i> GitHub </a
-        >&nbsp;&nbsp;|&nbsp;&nbsp;
-        <a href="https://gitlab.com/datnguyencr" target="_blank">
-          <i class="fab fa-gitlab"></i> GitLab </a
-        >&nbsp;&nbsp;|&nbsp;&nbsp;
-        <a
-          href="https://www.linkedin.com/in/dat-nguyen-3aa7bb117"
-          target="_blank"
-        >
-          <i class="fab fa-linkedin"></i> LinkedIn
-        </a>
-      </p>
-    </section>
+        <div id="app-list" class="projects-grid"></div>
+        <div id="app-quick-list" class="quick-app-list" aria-label="Quick project selector"></div>
+      </section>
+
+      <!-- Web Projects Tab -->
+      <section id="tab-webs" class="tab-panel" role="tabpanel">
+        <div id="webs-list" class="thumbnail-list"></div>
+      </section>
+
+      <!-- Chrome Extensions Tab -->
+      <section id="tab-extensions" class="tab-panel" role="tabpanel">
+        <div id="chrome-store-list" class="thumbnail-list"></div>
+      </section>
+    </main>
     <footer>
       <p>© 2024 Developed by Dat Nguyen. Built with passion.</p>
     </footer>

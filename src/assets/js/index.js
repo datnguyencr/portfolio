@@ -96,13 +96,31 @@ function renderAppCard(item, index) {
 function renderAppsList(container, items) {
   container.innerHTML = "";
   const fragment = document.createDocumentFragment();
+  const quickList = document.getElementById("app-quick-list");
+  const quickFragment = document.createDocumentFragment();
+
   items.forEach((item, index) => {
     const card = document.createElement("div");
-    card.className = "mobile-project-card";
+    card.className = "mobile-project-card" + (index === 0 ? " active" : "");
+    card.dataset.appIndex = index;
     card.innerHTML = renderAppCard(item, index + 1);
     fragment.appendChild(card);
+
+    if (quickList) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quick-app-item" + (index === 0 ? " active" : "");
+      btn.dataset.appIndex = index;
+      btn.innerHTML = `<img src="${item.icon}" loading="lazy" alt="${item.name}" /><span>${item.name}</span>`;
+      quickFragment.appendChild(btn);
+    }
   });
+
   container.appendChild(fragment);
+  if (quickList) {
+    quickList.innerHTML = "";
+    quickList.appendChild(quickFragment);
+  }
 }
 
 async function loadApps() {
@@ -116,6 +134,33 @@ async function loadApps() {
   if (countElement) countElement.textContent = items.length;
 
   renderAppsList(container, items);
+
+  const quickList = document.getElementById("app-quick-list");
+  if (quickList) {
+    quickList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".quick-app-item");
+      if (!btn) return;
+      const idx = btn.dataset.appIndex;
+
+      quickList.querySelectorAll(".quick-app-item").forEach((el) => {
+        el.classList.toggle("active", el === btn);
+      });
+
+      const targetCard = container.querySelector(
+        `.mobile-project-card[data-app-index="${idx}"]`
+      );
+      if (targetCard) {
+        container.querySelectorAll(".mobile-project-card").forEach((c) => {
+          c.classList.toggle("active", c === targetCard);
+        });
+        targetCard.scrollIntoView({
+          behavior: "smooth",
+          inline: "center",
+          block: "nearest",
+        });
+      }
+    });
+  }
 
   const sortBar = document.getElementById("mobile-sort-bar");
   if (!sortBar) return;
@@ -205,41 +250,39 @@ loadApps();
 loadWebs();
 loadChromeExtensions();
 calculateYearOfExperience();
-function setupReveal() {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("active");
-      });
-    },
-    { threshold: 0, rootMargin: "0px 0px -50px 0px" }
-  );
+function setupTabs() {
+  const tabButtons = document.querySelectorAll(".tab-btn");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+  const viewport = document.querySelector(".tab-viewport");
 
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-}
-setupReveal();
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll("nav a");
+  function activateTab(tabName) {
+    tabButtons.forEach((btn) => {
+      const isActive = btn.dataset.tab === tabName;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
 
-window.addEventListener("scroll", () => {
-  const img = document.querySelector(".profile-img");
-  const limit = 250; // px before max shrink
-  const factor = Math.min(window.scrollY / limit, 1);
-  // img.style.transform = `scale(${1 - factor * 0.25})`;
-  let position = window.scrollY + 200;
+    tabPanels.forEach((panel) => {
+      panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+    });
 
-  sections.forEach((sec) => {
-    if (
-      position >= sec.offsetTop &&
-      position < sec.offsetTop + sec.offsetHeight
-    ) {
-      let id = sec.getAttribute("id");
-      navLinks.forEach((a) => {
-        a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
-      });
-    }
+    if (viewport) viewport.scrollTop = 0;
+  }
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activateTab(btn.dataset.tab);
+    });
   });
-});
+
+  document.querySelectorAll("[data-goto-tab]").forEach((el) => {
+    el.addEventListener("click", () => {
+      activateTab(el.dataset.gotoTab);
+    });
+  });
+}
+
+setupTabs();
 if (Utils.isProduction()) {
   Utils.enableContentProtection();
 }
